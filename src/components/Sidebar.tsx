@@ -19,9 +19,9 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/users", label: "Mga Distributor", icon: "👥", roles: ["admin"] },
   { href: "/dashboard/products", label: "Mga Produkto", icon: "🥜", roles: ["admin", "provincial", "city"] },
   { href: "/dashboard/network", label: "Network", icon: "🌐", roles: ["admin", "provincial", "city"], badge: "Soon" },
-  { href: "/dashboard/packages", label: "Reseller Packages", icon: "📦", roles: ["admin", "provincial", "city"], badge: "Soon" },
-  { href: "/dashboard/orders", label: "Mga Order", icon: "🚚", roles: ["admin", "provincial", "city"], badge: "Soon" },
-  { href: "/dashboard/commissions", label: "Komisyon", icon: "💸", roles: ["admin", "provincial", "city"], badge: "Soon" },
+  { href: "/dashboard/packages", label: "Reseller Packages", icon: "📦", roles: ["admin", "provincial", "city"] },
+  { href: "/dashboard/orders", label: "Mga Order", icon: "🚚", roles: ["admin", "provincial", "city"] },
+  { href: "/dashboard/commissions", label: "Komisyon", icon: "💸", roles: ["admin", "provincial", "city"] },
 ];
 
 export default function Sidebar({ user }: { user: AppUser }) {

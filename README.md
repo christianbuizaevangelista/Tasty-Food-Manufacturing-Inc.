@@ -132,14 +132,29 @@ middleware.ts               # session refresh + route protection
 
 ---
 
-## 🚧 Susunod (Phase 6 — naka-pause, kailangan ng confirmation)
+## 📦 Phase 6 — Packages, Orders, Commissions (GAWA NA)
 
-- **Reseller Packages** (dropship offers + fixed commission %)
-- **Orders** (proof-of-payment upload → manual admin approval → SPX tracking)
-- **Commissions** (auto-compute + **Xendit** automated disbursement)
+- **Reseller Packages** — Admin creates offers (name, image, price, contents =
+  products + quantities, fixed commission % para sa City at Provincial). City
+  Distributor pwedeng mag-market kahit cross-area.
+- **Orders (dropship)** — City Distributor bumubuo ng order, nag-u-upload ng
+  **proof of payment sa PRIVATE bucket**; Admin lang ang nakakakita (signed URL)
+  at **manual na nag-a-approve**. SPX (Shopee Xpress) manual tracking-number entry
+  + status flow (pending → packed → shipped → delivered) + external track link.
+- **Commissions** — **Auto-computed sa payment approval** para sa marketing City
+  Distributor at parent Provincial (fixed %). Payout via **Xendit Disbursement
+  API**, naka-isolate sa `src/lib/services/xendit.ts` (STUB muna — palitan ng
+  tunay na API call kapag handa na). Status: pending → processing → paid/failed.
 
-Naka-schema na ang mga table para dito (`packages`, `package_items`, `orders`,
-`commissions`) at may RLS na, pati na ang stub na `src/lib/services/xendit.ts`.
+### API routes (server-side, role-verified)
+```
+POST /api/users/create          # admin: gumawa ng distributor (rollback)
+POST /api/orders/create         # city: bumuo ng order (server sets provincial_id)
+POST /api/orders/approve        # admin: approve + auto-compute commissions
+POST /api/orders/reject         # admin: reject payment
+POST /api/orders/tracking       # admin: SPX tracking + status
+POST /api/commissions/disburse  # admin: Xendit disbursement (stub)
+```
 
 > **Logistics:** SPX (Shopee Xpress) ang courier — walang public API, kaya manual
 > tracking-number entry ng Admin + simpleng status flow + external track link.
